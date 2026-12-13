@@ -33,11 +33,13 @@ jobs:
             { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"] },
           ];
           EOF
+          npm audit fix --package-lock-only --audit-level=none
           npm ls next react react-dom eslint-config-next
       - name: Reproducible install and validation
         run: |
           set -euo pipefail
           npm ci
+          npm audit --audit-level=high
           npm audit --omit=dev --audit-level=high
           npm run lint
           npm run test --if-present
