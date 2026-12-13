@@ -33,8 +33,15 @@ jobs:
             { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"] },
           ];
           EOF
+          npm install --save-dev --save-exact tailwindcss@4 @tailwindcss/postcss@4
+          npm view tar@latest version
+          npm view postcss-selector-parser@6 version
+          npm explain tar || true
+          npm pkg set 'overrides.@tailwindcss/typography.postcss-selector-parser=^6.1.5'
+          npm pkg set 'overrides.@tailwindcss/oxide.tar=^8.0.2'
+          npm install --package-lock-only
           npm audit fix --package-lock-only --audit-level=none
-          npm ls next react react-dom eslint-config-next
+          npm ls next react react-dom eslint-config-next tailwindcss @tailwindcss/postcss tar postcss-selector-parser --all
       - name: Reproducible install and validation
         run: |
           set -euo pipefail
