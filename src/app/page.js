@@ -1,60 +1,126 @@
+import Link from "next/link";
+
+export const metadata = {
+  title: "Marcos García | Desarrollo de software a medida",
+  description:
+    "Desarrollador de software. Aplicaciones multiplataforma, soluciones tecnológicas a medida y desarrollo orientado a la calidad.",
+};
+
 export default function Home() {
   return (
-    <main className="p-8 text-gray-900 dark:text-gray-100">
-      <h1 className="text-4xl font-bold mb-6">About Me</h1>
+    <main lang="es" className="mx-auto max-w-5xl space-y-14 px-5 py-10 sm:px-8 sm:py-16">
+      <section aria-labelledby="home-title" className="rounded-2xl bg-slate-900 px-6 py-12 text-white sm:px-12 sm:py-16">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-300">
+          Desarrollador de software
+        </p>
+        <h1 id="home-title" className="text-4xl font-bold tracking-tight sm:text-6xl">
+          Marcos García
+        </h1>
+        <p className="mt-4 text-xl font-medium leading-snug text-slate-100 sm:text-2xl">
+          Software a medida y soluciones tecnológicas
+        </p>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+          Desarrollo soluciones tecnológicas orientadas a resolver necesidades
+          reales de particulares, profesionales y empresas.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/contact" className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+            Cuéntame tu proyecto
+          </Link>
+          <Link href="/projects" className="rounded-lg border border-slate-400 px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+            Ver mis proyectos
+          </Link>
+        </div>
+      </section>
 
-      <p className="mb-4">
-        {"Hi! I'm "}
-        <strong>Marcos García</strong>
-        {", a cross-platform mobile app developer focused on building functional and scalable solutions using "}
-        <strong>Flutter</strong>.
-      </p>
+      <section aria-labelledby="about-title" className="space-y-4 leading-relaxed">
+        <h2 id="about-title" className="text-2xl font-bold sm:text-3xl">Sobre mí</h2>
+        <p>
+          Soy Técnico Superior en Desarrollo de Aplicaciones Multiplataforma
+          (DAM), con una trayectoria en proyectos de software propios
+          documentada desde 2021.
+        </p>
+        <p>
+          Mi experiencia técnica abarca Android con Java y XML, Flutter, Dart,
+          Firebase, bases de datos y WordPress. Me interesa crear aplicaciones
+          y soluciones adaptadas a las necesidades de cada usuario o empresa.
+        </p>
+        <p>
+          Estoy abierto a estudiar proyectos de particulares, profesionales y
+          empresas de diferentes tamaños, valorando el alcance y la viabilidad
+          de cada solución.
+        </p>
+      </section>
 
-      <p className="mb-4">
-        {"After earning my European degree in "}
-        <strong>Multiplatform App Development (DAM)</strong>
-        {", I made a big decision: I took a two-year leave of absence from my previous job to fully focus on my passion — turning software development from a personal hobby into a professional career."}
-      </p>
+      <section aria-labelledby="method-title" className="space-y-4 leading-relaxed">
+        <h2 id="method-title" className="text-2xl font-bold sm:text-3xl">
+          Mi metodología de desarrollo
+        </h2>
+        <p>
+          Mi compromiso profesional es construir software de calidad, funcional,
+          mantenible y preparado para evolucionar.
+        </p>
+        <p>
+          Mi metodología combina el desarrollo dirigido por especificaciones
+          (Spec-Driven Development) con los principios de Clean Code, SOLID,
+          Clean Architecture y arquitectura hexagonal, aplicándolos de manera
+          proporcional a las necesidades de cada proyecto.
+        </p>
+        <p>
+          Trabajo mediante desarrollo incremental, pruebas, revisión de código,
+          documentación técnica y control de versiones, integrando herramientas
+          de inteligencia artificial como apoyo al proceso de ingeniería.
+        </p>
+        <p>
+          Esta forma de trabajo es fruto de una evolución progresiva. Proyectos
+          como Focus Interval ya incorporan parte de estos principios, que
+          continúo perfeccionando y consolidando en mis desarrollos actuales y
+          futuros.
+        </p>
+        <p>
+          Mi objetivo no es únicamente crear aplicaciones que funcionen, sino
+          ofrecer soluciones fiables, comprensibles y mantenibles, que puedan
+          evolucionar junto con las necesidades de sus usuarios y clientes.
+        </p>
+        <p className="font-semibold">
+          La calidad, la satisfacción del cliente y la mejora continua son los
+          pilares de mi compromiso profesional.
+        </p>
+      </section>
 
-      <p className="mb-4">
-        {"I'm currently leading "}
-        <strong>ShuttleBiz</strong>
-        {", a Flutter-based mobile app that helps groups of people coordinate shuttle rides with real-time chat and maps. I work daily in structured Pomodoro blocks to grow my skills, build my portfolio, and contribute to meaningful projects."}
-      </p>
-
-      <p className="mb-4">
-        {"To further expand my knowledge, I'm also studying for a "}
-        <strong>Bachelor&apos;s Degree in Computer Engineering</strong>
-        {" through "}
-        <strong>UNED (Spain&apos;s National Distance Education University)</strong>
-        {", based in Málaga. This helps me deepen my academic foundation while staying fully active in real-world development."}
-      </p>
-
-      <p className="mb-4">
-        {"Alongside my main project, I'm developing "}
-        <strong>small experimental apps</strong>
-        {" to test features and gain confidence with the tools I plan to use in ShuttleBiz. These mini-projects help me reduce errors in the main app and sharpen my practical understanding."}
-      </p>
-
-      <p className="mb-4">
-        {"If you find value in those experiments, feel free to "}
-        <strong>reach out for collaboration</strong>
-        {", suggest improvements, or even hire me to help develop your own app ideas — whether it's a small feature, a prototype, or a complete application based on what I already know how to build."}
-      </p>
-
-      <p className="mb-4">
-        {"In addition, I'm deeply interested in learning and perfecting the development of "}
-        <strong>online stores and e-commerce platforms</strong>
-        {". My goal is to help people and small businesses bring their products or services to the world — directly, without intermediaries. While I respect large platforms like Amazon, I believe there's room for specialized, independent solutions. If that's your vision too, I'm here to help you make it happen. I've got the time, energy, and passion to build meaningful digital tools."}
-      </p>
-
-      <p className="mb-4">
-        {"🔍 I'm currently open to "}
-        <strong>remote or freelance opportunities</strong>
-        {", and I'm always eager to collaborate, learn, and bring real value through clean code and thoughtful design."}
-      </p>
-
-      <p>{"Let's connect!"}</p>
+      <section aria-labelledby="featured-title" className="space-y-4">
+        <h2 id="featured-title" className="text-2xl font-bold sm:text-3xl">
+          Proyecto destacado
+        </h2>
+        <article className="space-y-3 rounded-xl border border-slate-300 p-6 dark:border-slate-700">
+          <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+            Proyecto propio · Desarrollo avanzado · Pendiente de publicación
+          </p>
+          <h3 className="text-xl font-bold">Focus Interval</h3>
+          <p className="leading-relaxed">
+            Aplicación multiplataforma de productividad que combina sesiones
+            de concentración, organización de tareas y sincronización.
+          </p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Flutter · Dart · Firebase · Riverpod
+          </p>
+          <a
+            href="https://github.com/marcdevelopez/focus-interval"
+            className="inline-block font-medium text-blue-700 underline underline-offset-4 dark:text-blue-300"
+          >
+            Consultar repositorio en GitHub
+          </a>
+        </article>
+      </section>
+      <section aria-labelledby="contact-title" className="space-y-4 border-t border-slate-300 pt-8 dark:border-slate-700">
+        <h2 id="contact-title" className="text-2xl font-bold sm:text-3xl">
+          Hablemos de tu proyecto
+        </h2>
+        <p>Estudiemos cómo el software puede ayudarte a resolver una necesidad real.</p>
+        <Link href="/contact" className="inline-block font-semibold text-blue-700 underline underline-offset-4 dark:text-blue-300">
+          Contacto
+        </Link>
+      </section>
     </main>
   );
 }
