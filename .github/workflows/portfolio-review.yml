@@ -1,0 +1,29 @@
+name: Portfolio quality review
+on:
+  push:
+    branches:
+      - feature/portfolio-professional-2026
+    paths:
+      - .github/workflows/portfolio-review.yml
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify brand and PDF assets
+        run: |
+          echo 'db104f2839d0f81f6d9f9a78549c0096  public/cv/Marcos_Garcia_CV_ES.pdf' | md5sum --check
+          echo 'b1ae337fe7b2ad244114b6cb21ee077d  public/cv/Marcos_Garcia_CV_EN.pdf' | md5sum --check
+          echo '0cf53600b689defb74706a9ace4e6cab  public/brand/marcdevelopez-wordmark.png' | md5sum --check
