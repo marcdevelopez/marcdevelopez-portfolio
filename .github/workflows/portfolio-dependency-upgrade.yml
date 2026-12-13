@@ -1,0 +1,55 @@
+name: Portfolio dependency upgrade
+on:
+  push:
+    branches:
+      - feature/portfolio-professional-2026
+    paths:
+      - .github/workflows/portfolio-dependency-upgrade.yml
+permissions:
+  contents: write
+jobs:
+  upgrade:
+    if: github.ref == 'refs/heads/feature/portfolio-professional-2026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Update supported stable dependencies
+        run: |
+          set -euo pipefail
+          npm view next@latest version
+          npm install --save-exact next@16 react@19 react-dom@19
+          NEXT_VERSION=$(node -p "require('./package.json').dependencies.next")
+          npm install --save-dev --save-exact "eslint-config-next@$NEXT_VERSION"
+          npm pkg set 'scripts.lint=eslint .'
+          cat > eslint.config.mjs <<'EOF'
+          import nextVitals from "eslint-config-next/core-web-vitals";
+
+          export default [
+            ...nextVitals,
+            { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"] },
+          ];
+          EOF
+          npm ls next react react-dom eslint-config-next
+      - name: Reproducible install and validation
+        run: |
+          set -euo pipefail
+          npm ci
+          npm audit --omit=dev --audit-level=high
+          npm run lint
+          npm run test --if-present
+          npm run build
+          git diff --check
+      - name: Commit only validated dependency changes
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "feature/portfolio-professional-2026"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json eslint.config.mjs
+          git diff --cached --stat
+          git commit -m "fix(deps): upgrade next and react to supported patched versions"
+          git push origin HEAD:refs/heads/feature/portfolio-professional-2026
